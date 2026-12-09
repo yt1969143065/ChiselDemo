@@ -1,6 +1,6 @@
-.PHONY: all OneHotEncoder PriorityBinEncoder TreePriorityEncoder AXI4ArbiterBridge RV32IDecoder ParallelAddTree ParallelMaxTree SklanskyAdder PrefixCompactor clean
+.PHONY: all OneHotEncoder PriorityBinEncoder TreePriorityEncoder AXI4ArbiterBridge RV32IDecoder ParallelAddTree ParallelMaxTree SklanskyAdder PrefixCompactor AXI4ARQueue BitFindOneDemo clean
 
-all: OneHotEncoder PriorityBinEncoder TreePriorityEncoder AXI4ArbiterBridge RV32IDecoder ParallelAddTree ParallelMaxTree SklanskyAdder PrefixCompactor
+all: OneHotEncoder PriorityBinEncoder TreePriorityEncoder AXI4ArbiterBridge RV32IDecoder ParallelAddTree ParallelMaxTree SklanskyAdder PrefixCompactor AXI4ARQueue BitFindOneDemo
 
 OneHotEncoder:
 	mill Demo.runMain encoder.OneHotEncoder
@@ -28,6 +28,12 @@ SklanskyAdder:
 
 PrefixCompactor:
 	mill Demo.runMain parallelOp.PrefixCompactor
+
+AXI4ARQueue:
+	mill Demo.runMain queue.AXI4ARQueue
+
+BitFindOneDemo:
+	mill Demo.runMain bitSeqOp.BitFindOneDemo
 
 clean:
 	rm -rf out gen *.sv *.f
